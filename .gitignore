@@ -1,0 +1,15 @@
+# Environments
+.venv/
+venv/
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Build artifacts (reproducible from source)
+dist/
+build/
+*.egg-info/
+# Open-Meteo API cache (regenerable)
+data/raw/_openmeteo_cache/
+# OS
+.DS_Store
