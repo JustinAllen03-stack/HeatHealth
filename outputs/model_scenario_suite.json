@@ -1,0 +1,400 @@
+{
+  "purpose": "Reusable synthetic benchmark scenario suite; not clinical validation.",
+  "settings": {
+    "bootstrap": 40,
+    "calibration_days": 7
+  },
+  "scientific_cases": [
+    {
+      "name": "recovery_non_hc",
+      "effects": {
+        "resting_HR_bpm": 1.803591103313184,
+        "RMSSD_ms": -2.51795680961252,
+        "sleep_efficiency_pct": -1.185830011789002,
+        "wrist_skin_temp_dev_C": 0.09862168383881079,
+        "sleep_duration_min": 0.56759424540541,
+        "steps": -37.45119562457297
+      },
+      "ci_95": {
+        "resting_HR_bpm": [
+          1.7271744733153152,
+          1.8721604186777048
+        ],
+        "RMSSD_ms": [
+          -2.6435639809168983,
+          -2.3514744479407184
+        ],
+        "sleep_efficiency_pct": [
+          -1.2484507336734691,
+          -1.1155466110019556
+        ],
+        "wrist_skin_temp_dev_C": [
+          0.09166621013801908,
+          0.10478112582660463
+        ],
+        "sleep_duration_min": [
+          -0.17391088386458747,
+          1.3312815906167508
+        ],
+        "steps": [
+          -80.94030756149287,
+          8.050289848578304
+        ]
+      }
+    },
+    {
+      "name": "all_null",
+      "effects": {
+        "resting_HR_bpm": 0.005428219678602989,
+        "RMSSD_ms": 0.0648664265123688,
+        "sleep_efficiency_pct": -0.036662561831247845,
+        "wrist_skin_temp_dev_C": 0.0043432933157598625,
+        "sleep_duration_min": -0.000216495910394093,
+        "steps": 19.46322485490986
+      },
+      "ci_95": {
+        "resting_HR_bpm": [
+          -0.08816413394311964,
+          0.046580786177847576
+        ],
+        "RMSSD_ms": [
+          -0.08122704016554812,
+          0.14657082135593405
+        ],
+        "sleep_efficiency_pct": [
+          -0.08367851028976345,
+          0.028191166168461762
+        ],
+        "wrist_skin_temp_dev_C": [
+          1.7144264798536983e-05,
+          0.00857998734876127
+        ],
+        "sleep_duration_min": [
+          -0.9599952806657832,
+          0.5170136850325789
+        ],
+        "steps": [
+          -18.397761235295437,
+          51.41654117402056
+        ]
+      }
+    },
+    {
+      "name": "hormonal_contraceptive_placebo",
+      "effects": {
+        "resting_HR_bpm": -0.053429856350573394,
+        "RMSSD_ms": -0.07752109090838138,
+        "sleep_efficiency_pct": -0.005819046498014914,
+        "wrist_skin_temp_dev_C": 0.0018956856515203254,
+        "sleep_duration_min": 0.9975540220363885,
+        "steps": -15.7283289397637
+      },
+      "ci_95": {
+        "resting_HR_bpm": [
+          -0.19105028218061013,
+          0.07865025489613452
+        ],
+        "RMSSD_ms": [
+          -0.3063782446029685,
+          0.18520016949840432
+        ],
+        "sleep_efficiency_pct": [
+          -0.08676967057631928,
+          0.07195498162012462
+        ],
+        "wrist_skin_temp_dev_C": [
+          -0.008200691702677395,
+          0.01456672298882179
+        ],
+        "sleep_duration_min": [
+          -0.4571885540683922,
+          1.9482359085489198
+        ],
+        "steps": [
+          -105.48183444972427,
+          38.072747743537974
+        ]
+      }
+    }
+  ],
+  "predictive_cases": {
+    "participant_holdout_hr": {
+      "population_r2": 0.5932753287028371,
+      "personalized_r2": 0.8476687192610479
+    },
+    "leave_one_city_out_hr": [
+      {
+        "city": "Atlanta",
+        "population_hr_r2": 0.19883515454548295,
+        "personalized_hr_r2": 0.6453540705178032
+      },
+      {
+        "city": "Chicago",
+        "population_hr_r2": 0.5568171997411959,
+        "personalized_hr_r2": 0.8464468903026936
+      },
+      {
+        "city": "Dallas",
+        "population_hr_r2": 0.6268324710678624,
+        "personalized_hr_r2": 0.8290956781259331
+      },
+      {
+        "city": "Denver",
+        "population_hr_r2": 0.5726431560259339,
+        "personalized_hr_r2": 0.7542464441177874
+      },
+      {
+        "city": "Houston",
+        "population_hr_r2": 0.6326246830601078,
+        "personalized_hr_r2": 0.8623768071023648
+      },
+      {
+        "city": "Las_Vegas",
+        "population_hr_r2": 0.5892068721336114,
+        "personalized_hr_r2": 0.7991916128544391
+      },
+      {
+        "city": "Miami",
+        "population_hr_r2": 0.6796597037322213,
+        "personalized_hr_r2": 0.8103067992885252
+      },
+      {
+        "city": "New_Orleans",
+        "population_hr_r2": 0.6574963306321642,
+        "personalized_hr_r2": 0.8414970638211702
+      },
+      {
+        "city": "New_York",
+        "population_hr_r2": 0.708320693867547,
+        "personalized_hr_r2": 0.8166719985840574
+      },
+      {
+        "city": "Phoenix",
+        "population_hr_r2": 0.5921376991156118,
+        "personalized_hr_r2": 0.8209564166307048
+      },
+      {
+        "city": "Portland",
+        "population_hr_r2": 0.6442856396584127,
+        "personalized_hr_r2": 0.8540168502757067
+      },
+      {
+        "city": "Seattle",
+        "population_hr_r2": 0.5908053296777758,
+        "personalized_hr_r2": 0.8034002069488464
+      }
+    ]
+  },
+  "phase_noise_stress_test": [
+    {
+      "noise": 0.1,
+      "hr_interaction": 1.620221568364319,
+      "attenuation": 0.8983308718855308
+    },
+    {
+      "noise": 0.2,
+      "hr_interaction": 1.366212247238758,
+      "attenuation": 0.7574955569081239
+    },
+    {
+      "noise": 0.3,
+      "hr_interaction": 1.186552219106394,
+      "attenuation": 0.6578831626119169
+    }
+  ],
+  "gates": [
+    {
+      "name": "recovery_resting_HR_bpm",
+      "passed": true,
+      "effect": 1.803591103313184,
+      "ci_95": [
+        1.7271744733153152,
+        1.8721604186777048
+      ]
+    },
+    {
+      "name": "recovery_RMSSD_ms",
+      "passed": true,
+      "effect": -2.51795680961252,
+      "ci_95": [
+        -2.6435639809168983,
+        -2.3514744479407184
+      ]
+    },
+    {
+      "name": "recovery_sleep_efficiency_pct",
+      "passed": true,
+      "effect": -1.185830011789002,
+      "ci_95": [
+        -1.2484507336734691,
+        -1.1155466110019556
+      ]
+    },
+    {
+      "name": "recovery_wrist_skin_temp_dev_C",
+      "passed": true,
+      "effect": 0.09862168383881079,
+      "ci_95": [
+        0.09166621013801908,
+        0.10478112582660463
+      ]
+    },
+    {
+      "name": "distractor_sleep_duration_min",
+      "passed": true,
+      "ci_95": [
+        -0.17391088386458747,
+        1.3312815906167508
+      ]
+    },
+    {
+      "name": "distractor_steps",
+      "passed": true,
+      "ci_95": [
+        -80.94030756149287,
+        8.050289848578304
+      ]
+    },
+    {
+      "name": "null_resting_HR_bpm",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.08816413394311964,
+        0.046580786177847576
+      ]
+    },
+    {
+      "name": "null_RMSSD_ms",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.08122704016554812,
+        0.14657082135593405
+      ]
+    },
+    {
+      "name": "null_sleep_efficiency_pct",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.08367851028976345,
+        0.028191166168461762
+      ]
+    },
+    {
+      "name": "null_wrist_skin_temp_dev_C",
+      "passed": true,
+      "caveat": true,
+      "ci_95": [
+        1.7144264798536983e-05,
+        0.00857998734876127
+      ]
+    },
+    {
+      "name": "null_sleep_duration_min",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.9599952806657832,
+        0.5170136850325789
+      ]
+    },
+    {
+      "name": "null_steps",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -18.397761235295437,
+        51.41654117402056
+      ]
+    },
+    {
+      "name": "hc_placebo_resting_HR_bpm",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.19105028218061013,
+        0.07865025489613452
+      ]
+    },
+    {
+      "name": "hc_placebo_RMSSD_ms",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.3063782446029685,
+        0.18520016949840432
+      ]
+    },
+    {
+      "name": "hc_placebo_sleep_efficiency_pct",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.08676967057631928,
+        0.07195498162012462
+      ]
+    },
+    {
+      "name": "hc_placebo_wrist_skin_temp_dev_C",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.008200691702677395,
+        0.01456672298882179
+      ]
+    },
+    {
+      "name": "hc_placebo_sleep_duration_min",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -0.4571885540683922,
+        1.9482359085489198
+      ]
+    },
+    {
+      "name": "hc_placebo_steps",
+      "passed": true,
+      "caveat": false,
+      "ci_95": [
+        -105.48183444972427,
+        38.072747743537974
+      ]
+    },
+    {
+      "name": "personalized_improves_hr_holdout",
+      "passed": true,
+      "population_r2": 0.5932753287028371,
+      "personalized_r2": 0.8476687192610479
+    },
+    {
+      "name": "unseen_city_personalized_hr_r2",
+      "passed": true,
+      "minimum_r2": 0.6453540705178032
+    },
+    {
+      "name": "phase_noise_10pct_retains_hr_sign",
+      "passed": true,
+      "noise": 0.1,
+      "hr_interaction": 1.620221568364319,
+      "attenuation": 0.8983308718855308
+    },
+    {
+      "name": "phase_noise_20pct_retains_hr_sign",
+      "passed": true,
+      "noise": 0.2,
+      "hr_interaction": 1.366212247238758,
+      "attenuation": 0.7574955569081239
+    },
+    {
+      "name": "phase_noise_30pct_retains_hr_sign",
+      "passed": true,
+      "noise": 0.3,
+      "hr_interaction": 1.186552219106394,
+      "attenuation": 0.6578831626119169
+    }
+  ],
+  "passed": true
+}

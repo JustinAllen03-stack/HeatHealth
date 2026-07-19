@@ -13,3 +13,10 @@ build/
 data/raw/_openmeteo_cache/
 # OS
 .DS_Store
+
+# Controlled-access human-participant data must never be committed.
+data/private/
+outputs/mcphases_*schema.json
+outputs/mcphases_inventory.json
+outputs/provider_research_summary.json
+outputs/public_health_aggregate_report.json

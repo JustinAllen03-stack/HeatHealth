@@ -105,6 +105,51 @@ measurements.
 PYTHONPATH=src python scripts/run_enhanced_validation.py
 ```
 
+### Reusable scenario test suite
+
+Run all benchmark cases in one command: expected multi-outcome recovery, null
+and hormonal-contraceptive controls, distractor outcomes, participant holdout,
+unseen-city transfer, and phase-label-noise stress testing. The command exits
+non-zero when a required gate fails and writes a JSON report suitable for CI.
+
+```bash
+PYTHONPATH=src python scripts/run_model_scenarios.py --out outputs/model_scenario_suite.json
+```
+
+## Patient-facing research prototype
+
+The included patient-facing page is an explicitly non-clinical **research demo**.
+It uses seven prior wearable days to calibrate a personal baseline, then shows
+descriptive heat context and wearable differences for a later study day. It does
+not diagnose, score health risk, triage, or provide treatment advice; the cohort
+physiology is synthetic.
+
+```bash
+PYTHONPATH=src python scripts/build_patient_demo.py --participant P0000
+```
+
+Read [`docs/PATIENT_PROTOTYPE_READINESS.md`](docs/PATIENT_PROTOTYPE_READINESS.md)
+before considering real data or patient use.
+
+For a staged path from synthetic data to controlled-access validation and a
+consented study, read [`docs/REAL_DATA_ACQUISITION.md`](docs/REAL_DATA_ACQUISITION.md).
+
+Once you have accepted the mcPHASES data-use agreement and downloaded the files
+to the ignored `data/private/mcphases/` directory, inventory their schema without
+exporting participant values:
+
+```bash
+PYTHONPATH=src python scripts/check_mcphases_access.py
+```
+
+## Provider and public-health research infrastructure
+
+Provider and public-health pipelines are deliberately separate from the
+patient-facing prototype. The provider layer produces cohort data-quality
+metadata; the public-health layer produces private, small-cell-suppressed
+region/date aggregates. Neither is clinical decision support or an individual
+risk product. See [`docs/STAKEHOLDER_PIPELINES.md`](docs/STAKEHOLDER_PIPELINES.md).
+
 ## Validity — the point of the benchmark
 
 A model of cycle-phase × heat strain is only trustworthy if, on data where the

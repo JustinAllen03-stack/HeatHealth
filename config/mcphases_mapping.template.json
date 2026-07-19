@@ -1,0 +1,14 @@
+{
+  "mapping_version": "0.1-template",
+  "notes": "Fill only after using check_mcphases_access.py and the official data dictionary. Do not commit a mapping that contains participant values.",
+  "tables": [
+    {
+      "path": "REPLACE_WITH_RELATIVE_FILE_PATH.csv",
+      "id_column": "REPLACE_WITH_ID_COLUMN",
+      "day_column": "REPLACE_WITH_DAY_IN_STUDY_COLUMN",
+      "fields": {
+        "resting_HR_bpm": "REPLACE_WITH_SOURCE_COLUMN"
+      }
+    }
+  ]
+}

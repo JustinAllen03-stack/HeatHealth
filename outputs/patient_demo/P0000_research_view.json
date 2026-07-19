@@ -1,0 +1,69 @@
+{
+  "prototype": "HeatCycle patient-facing research prototype",
+  "participant_id": "P0000",
+  "data_status": "Synthetic benchmark data - not real patient data",
+  "clinical_status": "Not a medical device; not for diagnosis, treatment, triage, or emergencies.",
+  "safeguards": [
+    "Shows model deviation from a prior personal wearable baseline, not a health-risk score.",
+    "Does not make a disease, ovulation, pregnancy, menopause, or treatment claim.",
+    "A real deployment requires consented data, clinical validation, privacy controls, and regulatory review."
+  ],
+  "calibration": {
+    "required_days": 7,
+    "observed_days": 7,
+    "uses_only_prior_observations": true
+  },
+  "status": "research_demo_ready",
+  "latest_observation": {
+    "date": "2021-09-27",
+    "city": "Phoenix",
+    "phase_display": "ovulatory",
+    "heat_context": "Cooler than this city\u2019s usual study-day conditions",
+    "daily_max_temperature_c": 26.5,
+    "heatwave_flag": false
+  },
+  "wearable_trends": {
+    "resting_HR_bpm": {
+      "label": "Resting heart rate (bpm)",
+      "observed": 55.505745885120994,
+      "personal_baseline_model_estimate": 59.440285419224246,
+      "difference_from_estimate": -3.9345395341032514,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    },
+    "RMSSD_ms": {
+      "label": "HRV / RMSSD (ms)",
+      "observed": 59.12906265876713,
+      "personal_baseline_model_estimate": 53.05462156175294,
+      "difference_from_estimate": 6.074441097014194,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    },
+    "sleep_efficiency_pct": {
+      "label": "Sleep efficiency (%)",
+      "observed": 83.69059137870147,
+      "personal_baseline_model_estimate": 87.52836188893164,
+      "difference_from_estimate": -3.837770510230172,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    },
+    "wrist_skin_temp_dev_C": {
+      "label": "Wrist skin temperature deviation (C)",
+      "observed": -0.1083069206546478,
+      "personal_baseline_model_estimate": -0.3296977329030131,
+      "difference_from_estimate": 0.22139081224836527,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    },
+    "sleep_duration_min": {
+      "label": "Sleep duration (min)",
+      "observed": 379.3686212438596,
+      "personal_baseline_model_estimate": 415.07886742454207,
+      "difference_from_estimate": -35.710246180682475,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    },
+    "steps": {
+      "label": "Steps",
+      "observed": 4597.426304297928,
+      "personal_baseline_model_estimate": 5265.095696228114,
+      "difference_from_estimate": -667.6693919301861,
+      "interpretation": "Descriptive wearable difference only; no clinical interpretation."
+    }
+  }
+}
