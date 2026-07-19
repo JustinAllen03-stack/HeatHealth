@@ -1,0 +1,71 @@
+{
+  "model": "MultiOutcomeHeatRegressor",
+  "outcomes": [
+    "resting_HR_bpm",
+    "RMSSD_ms",
+    "sleep_efficiency_pct",
+    "wrist_skin_temp_dev_C",
+    "sleep_duration_min",
+    "steps"
+  ],
+  "feature_names": [
+    "intercept",
+    "age_centered",
+    "bmi_centered",
+    "heat_z",
+    "active_luteal",
+    "heat_x_active_luteal"
+  ],
+  "coefficients": {
+    "resting_HR_bpm": {
+      "intercept": 61.54567658628234,
+      "age_centered": 0.1761689514553615,
+      "bmi_centered": 0.83122935496045,
+      "heat_z": 2.3327268201272404,
+      "active_luteal": 1.215635074940397,
+      "heat_x_active_luteal": 1.885292736298777
+    },
+    "RMSSD_ms": {
+      "intercept": 45.508535586967284,
+      "age_centered": -0.320323962105929,
+      "bmi_centered": -0.4639649339965758,
+      "heat_z": -2.7464696373527087,
+      "active_luteal": -0.9414791105346073,
+      "heat_x_active_luteal": -2.5289161914328906
+    },
+    "sleep_efficiency_pct": {
+      "intercept": 88.019403919957,
+      "age_centered": -0.06467939369995455,
+      "bmi_centered": -0.1346469345053181,
+      "heat_z": -1.5597936927720049,
+      "active_luteal": -0.5582536837730887,
+      "heat_x_active_luteal": -1.177955512487271
+    },
+    "wrist_skin_temp_dev_C": {
+      "intercept": 0.004832724690857191,
+      "age_centered": 0.0009235267468986099,
+      "bmi_centered": 0.0008265493646169364,
+      "heat_z": 0.154660630721787,
+      "active_luteal": 0.3547156715789342,
+      "heat_x_active_luteal": 0.09091268175748433
+    },
+    "sleep_duration_min": {
+      "intercept": 422.9279907139808,
+      "age_centered": -1.039369993437915,
+      "bmi_centered": -1.6087589253389871,
+      "heat_z": -8.273976269910657,
+      "active_luteal": -2.250830150105137,
+      "heat_x_active_luteal": -0.8956487390221032
+    },
+    "steps": {
+      "intercept": 6883.0296443552925,
+      "age_centered": -16.9594322266581,
+      "bmi_centered": -35.01189721666556,
+      "heat_z": -441.66402709167164,
+      "active_luteal": 74.38032296733124,
+      "heat_x_active_luteal": -48.30846108209237
+    }
+  },
+  "ridge_alpha": 1e-06,
+  "warning": "Synthetic benchmark only; not for clinical or individual use."
+}

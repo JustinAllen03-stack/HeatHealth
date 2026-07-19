@@ -1,0 +1,47 @@
+{
+  "purpose": "Interpretable ML baseline for the synthetic HeatCycle benchmark.",
+  "safety": "Synthetic benchmark only; not for clinical or individual use.",
+  "outcome": "resting_HR_bpm",
+  "evaluation": {
+    "split": "participant-disjoint 80/20",
+    "mae": 3.5885615289931088,
+    "rmse": 4.393876401487333,
+    "r2": 0.5932753287028305,
+    "n_rows": 5040,
+    "n_participants": 60
+  },
+  "held_out_interaction_effect": 1.8852927362984662,
+  "validity_checks": [
+    {
+      "cohort": "positive_non_hc_recovery",
+      "interaction_effect": 1.7907412922054884,
+      "ci_95": [
+        1.631696896354269,
+        1.9445695793412447
+      ],
+      "n_rows": 19236,
+      "n_participants": 229
+    },
+    {
+      "cohort": "null_control",
+      "interaction_effect": -0.0402070670328196,
+      "ci_95": [
+        -0.22781229561920924,
+        0.11984585270072341
+      ],
+      "n_rows": 25200,
+      "n_participants": 300
+    },
+    {
+      "cohort": "hc_placebo_control",
+      "interaction_effect": 0.1817633898947948,
+      "ci_95": [
+        -0.11898222600144519,
+        0.4999075646544909
+      ],
+      "n_rows": 5964,
+      "n_participants": 71
+    }
+  ],
+  "ground_truth_recovery_target": 1.8
+}

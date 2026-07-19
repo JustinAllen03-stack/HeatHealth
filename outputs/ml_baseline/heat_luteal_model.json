@@ -1,0 +1,22 @@
+{
+  "model": "HeatLutealRegressor",
+  "outcome": "resting_HR_bpm",
+  "feature_names": [
+    "intercept",
+    "age_centered",
+    "bmi_centered",
+    "heat_z",
+    "active_luteal",
+    "heat_x_active_luteal"
+  ],
+  "coefficients": {
+    "intercept": 61.54567658628176,
+    "age_centered": 0.17616895145536335,
+    "bmi_centered": 0.8312293549604636,
+    "heat_z": 2.3327268201274993,
+    "active_luteal": 1.215635074940942,
+    "heat_x_active_luteal": 1.8852927362984662
+  },
+  "ridge_alpha": 1e-06,
+  "warning": "Synthetic benchmark only; not for clinical or individual use."
+}

@@ -1,0 +1,203 @@
+{
+  "purpose": "Multi-outcome, interpretable ML benchmark; not clinical use.",
+  "safety": "All physiology outcomes are simulated.",
+  "interaction_estimator": "participant fixed effects with participant-level bootstrap",
+  "evaluation": {
+    "split": "participant-disjoint 80/20",
+    "metrics": {
+      "resting_HR_bpm": {
+        "mae": 3.5885615289930946,
+        "rmse": 4.393876401487297,
+        "r2": 0.5932753287028371,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "RMSSD_ms": {
+        "mae": 5.994425259444236,
+        "rmse": 7.468893175881733,
+        "r2": 0.28984642621499235,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "sleep_efficiency_pct": {
+        "mae": 2.1430893277922434,
+        "rmse": 2.696329238546042,
+        "r2": 0.3362961761509954,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "wrist_skin_temp_dev_C": {
+        "mae": 0.17963556150246138,
+        "rmse": 0.22564735546464856,
+        "r2": 0.5378383741736275,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "sleep_duration_min": {
+        "mae": 27.913556292827373,
+        "rmse": 35.08733979088042,
+        "r2": 0.1800616511711075,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "steps": {
+        "mae": 1715.8693436657647,
+        "rmse": 2154.2101286668917,
+        "r2": 0.07986171666322883,
+        "n_rows": 5040,
+        "n_participants": 60
+      }
+    }
+  },
+  "ground_truth_interactions": {
+    "resting_HR_bpm": 1.8,
+    "RMSSD_ms": -2.5,
+    "sleep_efficiency_pct": -1.2,
+    "wrist_skin_temp_dev_C": 0.1,
+    "sleep_duration_min": 0.0,
+    "steps": 0.0
+  },
+  "test_cases": [
+    {
+      "cohort": "recovery_non_hc",
+      "outcomes": {
+        "resting_HR_bpm": {
+          "effect": 1.803591103313184,
+          "ci_95": [
+            1.7271744733153152,
+            1.8721604186777048
+          ]
+        },
+        "RMSSD_ms": {
+          "effect": -2.51795680961252,
+          "ci_95": [
+            -2.6435639809168983,
+            -2.3514744479407184
+          ]
+        },
+        "sleep_efficiency_pct": {
+          "effect": -1.185830011789002,
+          "ci_95": [
+            -1.2484507336734691,
+            -1.1155466110019556
+          ]
+        },
+        "wrist_skin_temp_dev_C": {
+          "effect": 0.09862168383881079,
+          "ci_95": [
+            0.09166621013801908,
+            0.10478112582660463
+          ]
+        },
+        "sleep_duration_min": {
+          "effect": 0.56759424540541,
+          "ci_95": [
+            -0.17391088386458747,
+            1.3312815906167508
+          ]
+        },
+        "steps": {
+          "effect": -37.45119562457297,
+          "ci_95": [
+            -80.94030756149287,
+            8.050289848578304
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "null_control",
+      "outcomes": {
+        "resting_HR_bpm": {
+          "effect": 0.005428219678602989,
+          "ci_95": [
+            -0.08816413394311964,
+            0.046580786177847576
+          ]
+        },
+        "RMSSD_ms": {
+          "effect": 0.0648664265123688,
+          "ci_95": [
+            -0.08122704016554812,
+            0.14657082135593405
+          ]
+        },
+        "sleep_efficiency_pct": {
+          "effect": -0.036662561831247845,
+          "ci_95": [
+            -0.08367851028976345,
+            0.028191166168461762
+          ]
+        },
+        "wrist_skin_temp_dev_C": {
+          "effect": 0.0043432933157598625,
+          "ci_95": [
+            1.7144264798536983e-05,
+            0.00857998734876127
+          ]
+        },
+        "sleep_duration_min": {
+          "effect": -0.000216495910394093,
+          "ci_95": [
+            -0.9599952806657832,
+            0.5170136850325789
+          ]
+        },
+        "steps": {
+          "effect": 19.46322485490986,
+          "ci_95": [
+            -18.397761235295437,
+            51.41654117402056
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "hormonal_contraceptive_placebo",
+      "outcomes": {
+        "resting_HR_bpm": {
+          "effect": -0.053429856350573394,
+          "ci_95": [
+            -0.19105028218061013,
+            0.07865025489613452
+          ]
+        },
+        "RMSSD_ms": {
+          "effect": -0.07752109090838138,
+          "ci_95": [
+            -0.3063782446029685,
+            0.18520016949840432
+          ]
+        },
+        "sleep_efficiency_pct": {
+          "effect": -0.005819046498014914,
+          "ci_95": [
+            -0.08676967057631928,
+            0.07195498162012462
+          ]
+        },
+        "wrist_skin_temp_dev_C": {
+          "effect": 0.0018956856515203254,
+          "ci_95": [
+            -0.008200691702677395,
+            0.01456672298882179
+          ]
+        },
+        "sleep_duration_min": {
+          "effect": 0.9975540220363885,
+          "ci_95": [
+            -0.4571885540683922,
+            1.9482359085489198
+          ]
+        },
+        "steps": {
+          "effect": -15.7283289397637,
+          "ci_95": [
+            -105.48183444972427,
+            38.072747743537974
+          ]
+        }
+      }
+    }
+  ]
+}

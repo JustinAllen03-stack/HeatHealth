@@ -1,0 +1,156 @@
+{
+  "safety": "Synthetic benchmark only; not for clinical or individual use.",
+  "calibration_policy": "Use days 1-7 only to estimate a personal baseline; score predictions on all later days.",
+  "participant_holdout": {
+    "population_model": {
+      "resting_HR_bpm": {
+        "mae": 3.5885615289930946,
+        "rmse": 4.393876401487297,
+        "r2": 0.5932753287028371,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "RMSSD_ms": {
+        "mae": 5.994425259444236,
+        "rmse": 7.468893175881733,
+        "r2": 0.28984642621499235,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "sleep_efficiency_pct": {
+        "mae": 2.1430893277922434,
+        "rmse": 2.696329238546042,
+        "r2": 0.3362961761509954,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "wrist_skin_temp_dev_C": {
+        "mae": 0.17963556150246138,
+        "rmse": 0.22564735546464856,
+        "r2": 0.5378383741736275,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "sleep_duration_min": {
+        "mae": 27.913556292827373,
+        "rmse": 35.08733979088042,
+        "r2": 0.1800616511711075,
+        "n_rows": 5040,
+        "n_participants": 60
+      },
+      "steps": {
+        "mae": 1715.8693436657647,
+        "rmse": 2154.2101286668917,
+        "r2": 0.07986171666322883,
+        "n_rows": 5040,
+        "n_participants": 60
+      }
+    },
+    "personalized_after_baseline": {
+      "resting_HR_bpm": {
+        "mae": 2.1289459185244346,
+        "rmse": 2.671439640202347,
+        "r2": 0.8476687192610479,
+        "n_rows": 4620,
+        "n_participants": 60
+      },
+      "RMSSD_ms": {
+        "mae": 4.320895112071828,
+        "rmse": 5.380001325091244,
+        "r2": 0.6242996772989486,
+        "n_rows": 4620,
+        "n_participants": 60
+      },
+      "sleep_efficiency_pct": {
+        "mae": 1.7707631210419135,
+        "rmse": 2.211934337898266,
+        "r2": 0.5384566739596282,
+        "n_rows": 4620,
+        "n_participants": 60
+      },
+      "wrist_skin_temp_dev_C": {
+        "mae": 0.17531313387544936,
+        "rmse": 0.21965455906224546,
+        "r2": 0.5535904423611893,
+        "n_rows": 4620,
+        "n_participants": 60
+      },
+      "sleep_duration_min": {
+        "mae": 21.09188269149303,
+        "rmse": 26.4005344187567,
+        "r2": 0.5385746987923707,
+        "n_rows": 4620,
+        "n_participants": 60
+      },
+      "steps": {
+        "mae": 1003.8529325994936,
+        "rmse": 1256.6901552465074,
+        "r2": 0.6863139429288041,
+        "n_rows": 4620,
+        "n_participants": 60
+      }
+    }
+  },
+  "leave_one_city_out_hr": [
+    {
+      "city": "Atlanta",
+      "population_r2": 0.19883515454548295,
+      "personalized_r2": 0.6453540705178032
+    },
+    {
+      "city": "Chicago",
+      "population_r2": 0.5568171997411959,
+      "personalized_r2": 0.8464468903026936
+    },
+    {
+      "city": "Dallas",
+      "population_r2": 0.6268324710678624,
+      "personalized_r2": 0.8290956781259331
+    },
+    {
+      "city": "Denver",
+      "population_r2": 0.5726431560259339,
+      "personalized_r2": 0.7542464441177874
+    },
+    {
+      "city": "Houston",
+      "population_r2": 0.6326246830601078,
+      "personalized_r2": 0.8623768071023648
+    },
+    {
+      "city": "Las_Vegas",
+      "population_r2": 0.5892068721336114,
+      "personalized_r2": 0.7991916128544391
+    },
+    {
+      "city": "Miami",
+      "population_r2": 0.6796597037322213,
+      "personalized_r2": 0.8103067992885252
+    },
+    {
+      "city": "New_Orleans",
+      "population_r2": 0.6574963306321642,
+      "personalized_r2": 0.8414970638211702
+    },
+    {
+      "city": "New_York",
+      "population_r2": 0.708320693867547,
+      "personalized_r2": 0.8166719985840574
+    },
+    {
+      "city": "Phoenix",
+      "population_r2": 0.5921376991156118,
+      "personalized_r2": 0.8209564166307048
+    },
+    {
+      "city": "Portland",
+      "population_r2": 0.6442856396584127,
+      "personalized_r2": 0.8540168502757067
+    },
+    {
+      "city": "Seattle",
+      "population_r2": 0.5908053296777758,
+      "personalized_r2": 0.8034002069488464
+    }
+  ]
+}

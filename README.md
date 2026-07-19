@@ -66,6 +66,45 @@ To regenerate the cohorts from the input layers:
 python scripts/build_cohort.py --n 300 --csv
 ```
 
+## Interpretable ML baseline
+
+`scripts/train_ml_baseline.py` adds a dependency-light machine-learning baseline
+for the canonical outcome, `resting_HR_bpm`. It uses participant-disjoint
+train/test splitting (so longitudinal rows from the same person never appear in
+both sets) and learns an explicit heat × luteal × non-HC feature. It then runs
+the recovery, null, and hormonal-contraceptive placebo checks as participant-level
+bootstrap estimates.
+
+```bash
+PYTHONPATH=src python scripts/train_ml_baseline.py --outdir outputs/ml_baseline
+```
+
+This is a benchmark model on simulated physiology, not a diagnostic or clinical
+decision model. The JSON output records feature coefficients for easy review and
+reproducibility.
+
+For the stronger, multi-outcome version (HR, HRV, sleep efficiency, skin
+temperature, plus two null distractors), run:
+
+```bash
+PYTHONPATH=src python scripts/train_multitask_model.py --outdir outputs/multitask_model
+```
+
+It evaluates recovery, all-null, and hormonal-contraceptive placebo controls for
+every output in one reproducible report.
+
+### Personalized wearable baseline
+
+For prediction (a different goal from interaction inference), the model can use
+the first seven *prior* wearable observations for a new participant to calibrate
+their stable baseline, then score only future days. This is particularly useful
+for transfer to a new city, but cannot make predictions before a person has any
+measurements.
+
+```bash
+PYTHONPATH=src python scripts/run_enhanced_validation.py
+```
+
 ## Validity — the point of the benchmark
 
 A model of cycle-phase × heat strain is only trustworthy if, on data where the
