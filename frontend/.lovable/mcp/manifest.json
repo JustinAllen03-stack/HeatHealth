@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "sdk_version": "0.23.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "heatcycle-mcp",
+      "version": "0.1.0",
+      "title": "HeatCycle Benchmark"
+    },
+    "tools": [
+      {
+        "name": "get_site_stats",
+        "title": "Get site stats",
+        "description": "Return the top-line HeatCycle benchmark stats: city count, weather year range, participant days, and validity tests passed.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_validity_results",
+        "title": "Get validity results",
+        "description": "Return the HeatCycle validity suite: recovered vs injected-truth effects for each outcome, null-cohort recovery, and HC-subgroup checks. Synthetic physiology, not for clinical use.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_cities",
+        "title": "List cities",
+        "description": "List all 12 benchmark cities with climate type, coordinates, and 2020-2025 heatwave day counts (absolute threshold and per-city percentile) plus yearly breakdown.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_city",
+        "title": "Get city detail",
+        "description": "Return climate type, coordinates, and 2020-2025 heatwave day counts (absolute + percentile + yearly) for a single city by name (e.g. 'Phoenix').",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "City name, matching the benchmark list (e.g. 'Phoenix', 'Seattle')."
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_model",
+        "title": "Get model summary",
+        "description": "Return the HeatCycle mixed-effects model: formula, sample sizes, cohort composition, and every coefficient with 95% CI across recovery, null, and HC-subgroup tests.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_limitations",
+        "title": "Get limitations and data sources",
+        "description": "Return the documented HeatCycle benchmark limitations and the real data sources (Open-Meteo ERA5, CDC BRFSS) with their licenses.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

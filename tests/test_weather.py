@@ -54,7 +54,7 @@ class TestHeatIndex:
 class TestDailyFromHourly:
     def test_aggregation_shapes(self):
         # Two days of synthetic hourly data.
-        rng = pd.date_range("2023-07-15 00:00", "2023-07-16 23:00", freq="H")
+        rng = pd.date_range("2023-07-15 00:00", "2023-07-16 23:00", freq="h")
         hourly = pd.DataFrame(
             {
                 "datetime": rng,

@@ -11,12 +11,40 @@ canonical outcome (resting_HR_bpm) fails any of the three tests.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+import warnings
 from pathlib import Path
+
+# The mixed-effects null controls are so tight that statsmodels emits a benign
+# "Random effects covariance is singular" note. It is expected, documented in the
+# datasheet, and noise on a live demo — silence it so the table reads clean.
+warnings.filterwarnings("ignore")
 
 import pandas as pd
 
 from heatcycle.validity import run_all
+
+
+# --- terminal color (auto-disabled when piped, or with NO_COLOR) -------------
+_COLOR = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+
+
+def _c(text: str, code: str) -> str:
+    return f"\033[{code}m{text}\033[0m" if _COLOR else text
+
+
+def bold(t: str) -> str:
+    return _c(t, "1")
+
+
+def dim(t: str) -> str:
+    return _c(t, "2")
+
+
+def verdict(ok: bool) -> str:
+    """Colorized PASS / FAIL for the console (green / bold amber)."""
+    return _c("PASS", "32") if ok else _c("FAIL", "1;33")
 
 TRUTH = {
     "resting_HR_bpm": +1.8,
@@ -48,17 +76,34 @@ def main() -> int:
     def fmt(ok: bool) -> str:
         return "PASS" if ok else "FAIL"
 
-    print(f"\nHeatCycle benchmark — validity report")
-    print(f"positive: {args.positive}  null: {args.null}\n")
-    print(f"{'outcome':24s} {'recovery(truth)':>20s} {'null':>16s} {'hc':>16s}")
+    print()
+    print(bold("  HeatCycle benchmark — validity report"))
+    print(dim(f"  positive: {args.positive}"))
+    print(dim(f"  null:     {args.null}"))
+    print()
+    print(dim("  recovery = finds the hidden effect   ·   "
+              "null = finds nothing when there's nothing   ·   "
+              "hc = negative control"))
+    print()
+    print("  " + dim(f"{'outcome':24s} {'recovery (truth)':>20s} {'null':>14s} {'hc':>14s}"))
+    print("  " + dim("─" * 74))
     for o, gt, rec, ro, nul, no, hc, ho in rows:
-        print(f"{o:24s} {rec.coef:+7.3f}({gt:+.2f}) {fmt(ro):>4s}  "
-              f"{nul.coef:+.3f} {fmt(no):>4s}  {hc.coef:+.3f} {fmt(ho):>4s}")
+        # draw the eye to the one documented FAIL: amber coef + amber verdict
+        nul_coef = f"{nul.coef:+.3f}"
+        nul_cell = f"{(nul_coef if no else _c(nul_coef, '1;33'))} {verdict(no)}"
+        line = (f"  {o:24s} {rec.coef:+7.3f}({gt:+.2f}) {verdict(ro)}  "
+                f"{nul_cell}  {hc.coef:+.3f} {verdict(ho)}")
+        print(line)
+    print("  " + dim("─" * 74))
 
     canonical_ok = next(
         ro and no and ho for o, gt, rec, ro, nul, no, hc, ho in rows if o == CANONICAL
     )
-    print(f"\ncanonical outcome ({CANONICAL}) passes all three: {canonical_ok}")
+    mark = _c("✓", "32") if canonical_ok else _c("✗", "1;31")
+    print()
+    print(f"  {mark} canonical outcome ({bold(CANONICAL)}) passes all three: "
+          f"{_c(str(canonical_ok), '32' if canonical_ok else '1;31')}")
+    print()
 
     if args.out:
         lines = ["# HeatCycle benchmark — validity report", "",

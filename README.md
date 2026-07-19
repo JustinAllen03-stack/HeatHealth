@@ -16,11 +16,12 @@ model can recover it — and correctly find nothing in the negative controls.
 ## What's in the box
 
 ```
-src/heatcycle/         # library
+src/heatcycle/         # library (Python backend / benchmark)
   weather.py           # Open-Meteo client + NWS heat index (offline-testable)
   heatwave.py          # absolute / percentile flags, sustained-event numbering, lags
   cohort.py            # synthetic cohort generator (BRFSS-seeded, real weather join)
   validity.py          # the three validity tests (recovery / null / HC subgroup)
+frontend/              # research showcase site (Vite + TanStack Start + React)
 tests/                 # 26 tests, all offline
 notebooks/
   01_pull_weather.ipynb
@@ -81,6 +82,20 @@ documented caveat are in `data/processed/DATASHEET.md`.
 - **Weather**: Open-Meteo historical archive (ERA5 / ERA5-Land), CC BY 4.0.
 - **Demographic marginals**: US CDC BRFSS (`dttw-5yxu`), public domain. See
   `data/raw/CDC_BRFSS_NOTES.md` for the single-dimension-breakout limitation.
+
+## Frontend showcase
+
+The `frontend/` app is the HeatCycle research site (Lovable / TanStack Start).
+It does **not** import or modify `src/heatcycle/` at runtime. Showcase numbers
+are synced from the backend datasets into
+`frontend/src/data/generatedFromBackend.ts`:
+
+```bash
+python scripts/sync_frontend_data.py   # after regenerating cohorts / eval
+cd frontend && bun install && bun run dev
+```
+
+See `frontend/README.md` for details.
 
 ## License
 

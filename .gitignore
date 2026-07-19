@@ -11,5 +11,13 @@ build/
 *.egg-info/
 # Open-Meteo API cache (regenerable)
 data/raw/_openmeteo_cache/
+# Frontend (Bun / Vite / TanStack) — also covered by frontend/.gitignore
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.output/
+frontend/.nitro/
+frontend/.tanstack/
+frontend/.wrangler/
 # OS
 .DS_Store
