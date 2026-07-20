@@ -142,6 +142,20 @@ exporting participant values:
 PYTHONPATH=src python scripts/check_mcphases_access.py
 ```
 
+The real-data research model aggregates daily wearable history (resting HR,
+HRV, wrist-temperature deviation, and sleep) and forecasts the next recorded
+cycle-phase label with a participant-disjoint holdout. It uses only information
+available through the previous day, including an optional previously logged
+phase. Run it locally; its report is deliberately written inside ignored
+`data/private/`:
+
+```bash
+PYTHONPATH=src python scripts/train_mcphases_phase_model.py --root data/private/mcphases
+```
+
+See [`docs/MCPHASES_AI_MODEL.md`](docs/MCPHASES_AI_MODEL.md) for the exact
+task, validation gate, and limitations.
+
 ## Provider and public-health research infrastructure
 
 Provider and public-health pipelines are deliberately separate from the
